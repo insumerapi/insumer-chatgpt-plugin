@@ -40,7 +40,15 @@ print("manifests ok")
 EOF
 
 # 3. Leak scan over everything that will ship.
-PATTERN='insr_live_[0-9a-f]{12,}|BEGIN [A-Z ]*PRIVATE KEY|cloudfunctions\.net|firebaseio|[Aa]lchemy|[Cc]ovalent|[Gg]old[Rr]ush|[Hh]elius|[Aa]nkr|publicnode|TronGrid|NowNodes|serviceAccount|npm_[A-Za-z0-9]{30,}'
+# Key shapes are checked here; the names that must never ship are kept in a
+# private file outside the repository (INSUMER_LEAK_PATTERNS, default
+# ~/.insumer-leak-patterns, one extended regex per line). No file, no build.
+PRIVATE_PATTERNS="${INSUMER_LEAK_PATTERNS:-$HOME/.insumer-leak-patterns}"
+if [[ ! -s "$PRIVATE_PATTERNS" ]]; then
+  echo "REFUSED: private leak patterns not found at $PRIVATE_PATTERNS" >&2
+  exit 1
+fi
+PATTERN="insr_live_[0-9a-f]{12,}|BEGIN [A-Z ]*PRIVATE KEY|npm_[A-Za-z0-9]{30,}|$(grep -vE '^[[:space:]]*(#|$)' "$PRIVATE_PATTERNS" | paste -sd'|' -)"
 if grep -rEn "$PATTERN" plugin.json mcp.json skills assets README.md LICENSE 2>/dev/null; then
   echo "REFUSED: the lines above must not ship." >&2
   exit 1
