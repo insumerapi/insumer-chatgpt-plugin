@@ -1,4 +1,6 @@
-# Review form entries for version 0.2.4
+# Review form entries for version 0.2.5
+
+**0.2.5 (built 2026-12-04):** changes one skill, `insumer-discount` 0.1.2 (vendored from `insumer-agent-skills@d5223ce`): a wallet without proof gets at most 5% at a store that has not chosen its own term, and 100 gives it the same as a proven wallet. Everything else carries over.
 
 **0.2.4 (built 2026-11-13):** changes one skill, `insumer-attest` 0.3.3 (vendored from `insumer-agent-skills@f3dbbd0`): its chain reference lists Tempo (4217), which has no native coin, and no longer lists Blast (81457), which has shut down. Everything else carries over.
 
@@ -48,6 +50,8 @@ What was saved in the review form at platform.openai.com for the 0.2.0 draft (re
 https://youtu.be/mM-Eq7q4Vgo
 
 ## Release notes
+
+0.2.5: the insumer-discount skill states the store terms for a wallet without proof: at most 5% unless the store chooses otherwise, and 100 gives it the same discount as a proven wallet. The insumer-attest chain reference lists Tempo and no longer lists Blast. The hosted tools and the other six skills are unchanged.
 
 0.2.3: adds the insumer-x402-recipes skill, from the Agentic Cookbook for x402: five recipes that check a wallet with InsumerAPI before an agent pays another x402 service, such as sending a reward only to members or checking what an agent holds before hiring it. The hosted tools and the other seven skills are unchanged.
 
