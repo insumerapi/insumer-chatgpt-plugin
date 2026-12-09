@@ -1,4 +1,6 @@
-# Review form entries for version 0.2.6
+# Review form entries for version 0.2.7
+
+**0.2.7 (built 2026-12-09):** listing text only. The description now says every attestation and trust profile is signed twice (discount responses carry no post-quantum signature), and that each evaluated condition carries the chain point it is anchored to (a block, slot, ledger or checkpoint) rather than "the block it was read at", which only fits the EVM chains. Skills, hosted tools and every other entry carry over.
 
 **0.2.6 (built 2026-12-09):** changes six skills (vendored from `insumer-agent-skills@967804a`) for insumer-verify 2.0.0, which requires a verified post-quantum signature for a live access decision: `insumer-jwks-verify` 0.2.2 (plain install lines, the two genuine-response cases that now fail and the opt-out; the ES256-only recipes and helper script say they are not a complete check), and wording in `insumer-attest` 0.3.4, `insumer-trust` 0.3.2, `insumer-trust-batch` 0.4.4, `insumer-auth` 0.2.4 and `insumer-x402-recipes` 0.1.1. It also carries `insumer-discount` 0.1.2 from 0.2.5, which was built but never published (the directory still showed 0.2.4 on 2026-12-09). The hosted tools and the listing text are unchanged, so every other entry carries over.
 
@@ -52,6 +54,8 @@ What was saved in the review form at platform.openai.com for the 0.2.0 draft (re
 https://youtu.be/mM-Eq7q4Vgo
 
 ## Release notes
+
+0.2.7: listing text only. The description scopes the two signatures to attestations and trust profiles, and describes each evaluated condition as carrying the chain point it is anchored to (a block, slot, ledger or checkpoint). The skills and hosted tools are unchanged.
 
 0.2.6: the skills now teach that the verifier, insumer-verify 2.0.0, requires the post-quantum signature for a live access decision. The insumer-jwks-verify skill installs without extra packages, states the two cases a genuine response now fails and how to opt out, and says which recipes check the ES256 signature only. The attest, trust and trust-batch skills no longer describe the post-quantum fields as optional, and the auth and x402-recipes skills are worded to match. It also carries the 0.2.5 change, which was built but never published: the insumer-discount skill states the store terms for a wallet without proof (at most 5% unless the store chooses otherwise; 100 gives it the same discount as a proven wallet). The hosted tools are unchanged.
 
