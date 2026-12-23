@@ -1,5 +1,7 @@
 # Review form entries for version 0.2.7
 
+**0.2.8 (built 2026-12-23):** the hosted server has an eleventh tool, `insumer_ask` (mcp-server-insumer 1.25.0). Changes one skill, `insumer-hosted-tools` 0.1.2, the tool sentence in the listing description, and the README.
+
 **0.2.7 (built 2026-12-09):** listing text only. The description now says every attestation and trust profile is signed twice (discount responses carry no post-quantum signature), and that each evaluated condition carries the chain point it is anchored to (a block, slot, ledger or checkpoint) rather than "the block it was read at", which only fits the EVM chains. Skills, hosted tools and every other entry carry over.
 
 **0.2.6 (built 2026-12-09):** changes six skills (vendored from `insumer-agent-skills@967804a`) for insumer-verify 2.0.0, which requires a verified post-quantum signature for a live access decision: `insumer-jwks-verify` 0.2.2 (plain install lines, the two genuine-response cases that now fail and the opt-out; the ES256-only recipes and helper script say they are not a complete check), and wording in `insumer-attest` 0.3.4, `insumer-trust` 0.3.2, `insumer-trust-batch` 0.4.4, `insumer-auth` 0.2.4 and `insumer-x402-recipes` 0.1.1. It also carries `insumer-discount` 0.1.2 from 0.2.5, which was built but never published (the directory still showed 0.2.4 on 2026-12-09). The hosted tools and the listing text are unchanged, so every other entry carries over.
@@ -54,6 +56,8 @@ What was saved in the review form at platform.openai.com for the 0.2.0 draft (re
 https://youtu.be/mM-Eq7q4Vgo
 
 ## Release notes
+
+0.2.8: the hosted server adds an eleventh tool, insumer_ask, which answers questions about using InsumerAPI from its public documentation, with a source link. The insumer-hosted-tools skill explains when to use it. The other ten tools and seven skills are unchanged.
 
 0.2.7: listing text only. The description scopes the two signatures to attestations and trust profiles, and describes each evaluated condition as carrying the chain point it is anchored to (a block, slot, ledger or checkpoint). The skills and hosted tools are unchanged.
 

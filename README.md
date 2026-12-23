@@ -9,7 +9,7 @@ InsumerAPI is condition-based access infrastructure for blockchain wallets. Send
 ```
 plugin.json                     Agent Plugins 1.0.0 manifest with the OpenAI listing metadata
 mcp.json                        the hosted MCP server (streamable HTTP, no key)
-skills/insumer-hosted-tools/    how to use the ten hosted tools and the shared daily allowance
+skills/insumer-hosted-tools/    how to use the eleven hosted tools and the shared daily allowance
 skills/insumer-auth/            the seven REST skills, vendored from insumer-agent-skills
 skills/insumer-attest/
 skills/insumer-trust/
@@ -31,7 +31,7 @@ Vendors the seven REST skills from a sibling checkout of [insumer-agent-skills](
 
 ## The hosted server
 
-The MCP server is the same code as the [mcp-server-insumer](https://github.com/insumerapi/mcp-server-insumer) npm package, served over MCP streamable HTTP on a shared key. It serves ten tools that need no caller identity; the tools that produce signed results share one free daily allowance. For your own allowance, run the package locally with your own key.
+The MCP server is the same code as the [mcp-server-insumer](https://github.com/insumerapi/mcp-server-insumer) npm package, served over MCP streamable HTTP on a shared key. It serves eleven tools that need no caller identity; the tools that produce signed results share one free daily allowance. For your own allowance, run the package locally with your own key.
 
 Server card: https://insumermodel.com/.well-known/mcp-server-card
 
