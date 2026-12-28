@@ -7,13 +7,13 @@ description: >
   airdrop or allowlist with InsumerAPI). Each wallet's profile is independently
   signed; the response supports partial success.
 metadata:
-  version: "0.4.4"
+  version: "0.4.5"
   author: InsumerAPI
 ---
 
 # InsumerAPI Batch Wallet Trust Profile
 
-Same curated condition-based access bundle as `insumer-trust` (155 base checks across 27 chains in 10 dimensions, up to 176 checks across 29 chains in 14 dimensions with the optional wallets; `conditionSetVersion` `"2026-10-08"`), but accepts up to **10 wallets** in one request. Each wallet's profile is independently signed; the response supports partial success: a failure for one wallet does not fail the rest.
+Same curated condition-based access bundle as `insumer-trust` (154 base checks across 26 chains in 10 dimensions, up to 175 checks across 28 chains in 14 dimensions with the optional wallets; `conditionSetVersion` `"2026-12-28"`), but accepts up to **10 wallets** in one request. Each wallet's profile is independently signed; the response supports partial success: a failure for one wallet does not fail the rest.
 
 Each wallet's profile is signed once, as a whole, by InsumerAPI, and signed twice: ES256 (`sig`, `kid`) and a post-quantum ML-DSA-65 signature (`pqSig`, `pqKid`). The `kid` is `insumer-trust-v2` on v2 keys and `insumer-attest-v1` on v1 keys: read it from each entry, never assume it. There are no per-dimension signatures and no signature over the batch. **Do not add an orchestrator wrap:** carry each signed profile exactly as issued.
 
@@ -60,7 +60,7 @@ Top-level `proof: "merkle"` (optional) applies to all wallets in the batch and c
 
 ## Response shape
 
-Abbreviated; the profile ids and counts are from real profiles of the two wallets above, and the batch totals are those of a two-wallet call (the first with its Solana wallet, so its profile has 11 dimensions and 169 checks; the second has the 10 base dimensions and 155 checks):
+Abbreviated, for the two wallets above; the batch totals are those of a two-wallet call (the first with its Solana wallet, so its profile has 11 dimensions and 168 checks; the second has the 10 base dimensions and 154 checks):
 
 ```json
 {
@@ -71,11 +71,11 @@ Abbreviated; the profile ids and counts are from real profiles of the two wallet
         "trust": {
           "id": "TRST-74167",
           "wallet": "0x1601843c5E9bC251A3272907010AFa41Fa18347E",
-          "conditionSetVersion": "2026-10-08",
+          "conditionSetVersion": "2026-12-28",
           "dimensions": { ... },
-          "summary": { "totalChecks": 169, "totalPassed": 17, "totalFailed": 147, "totalNotEvaluated": 5, "dimensionsWithActivity": 4, "dimensionsChecked": 11 },
-          "profiledAt": "2026-10-07T21:53:03.720Z",
-          "expiresAt": "2026-10-07T22:23:03.720Z"
+          "summary": { "totalChecks": 168, "totalPassed": 17, "totalFailed": 146, "totalNotEvaluated": 5, "dimensionsWithActivity": 4, "dimensionsChecked": 11 },
+          "profiledAt": "2026-12-28T18:38:05.720Z",
+          "expiresAt": "2026-12-28T19:08:05.720Z"
         },
         "sig": "...",
         "kid": "insumer-trust-v2",
@@ -86,11 +86,11 @@ Abbreviated; the profile ids and counts are from real profiles of the two wallet
         "trust": {
           "id": "TRST-C7EA2",
           "wallet": "0xBBBBBbbBBb9cC5e90e3b3Af64bdAF62C37EEFFCb",
-          "conditionSetVersion": "2026-10-08",
+          "conditionSetVersion": "2026-12-28",
           "dimensions": { ... },
-          "summary": { "totalChecks": 155, "totalPassed": 30, "totalFailed": 118, "totalNotEvaluated": 7, "dimensionsWithActivity": 7, "dimensionsChecked": 10 },
-          "profiledAt": "2026-10-07T21:53:03.495Z",
-          "expiresAt": "2026-10-07T22:23:03.495Z"
+          "summary": { "totalChecks": 154, "totalPassed": 30, "totalFailed": 117, "totalNotEvaluated": 7, "dimensionsWithActivity": 7, "dimensionsChecked": 10 },
+          "profiledAt": "2026-12-28T18:38:05.495Z",
+          "expiresAt": "2026-12-28T19:08:05.495Z"
         },
         "sig": "...",
         "kid": "insumer-trust-v2",
@@ -191,7 +191,7 @@ Cost: up to `successful_wallets * 6` credits; a wallet whose profile carried no 
 python scripts/trust_batch.py --wallets-file allowlist.txt
 ```
 
-The script prints a summary per wallet (profile ID, held / not held / not evaluated counts, and the checks held in each dimension) and saves the complete signed response to a JSON file named in the summary; `--out PATH` chooses the file. The dimensions print in a fixed order, the same for every wallet: the ten base dimensions (`stablecoins` through `names`, then `account`), then `solana`, `xrpl`, `bitcoin`, `tron` where present. The `account` dimension reads "present" rather than "held" (its rows are code states at the wallet address, not holdings): for example `account: 5 of 10 present: Contract code on Ethereum, Contract code on Base, ...`. Read the summary to answer the user, and verify each entry of `data.results` in the saved file on the raw `sig` path (for example `verify_trust_profile` from the `insumer-verify` package, or the raw-sig instructions in `insumer-jwks-verify`). The script never overwrites a file; if it cannot save one, it prints the complete response instead, so a paid call is never lost. A full profile is tens of thousands of characters, so ten printed in full are more than an agent can read at once; `--full` prints the complete response as well as saving it. Profiles cannot be fetched again, so keep the saved file rather than calling a second time.
+The script prints a summary per wallet (profile ID, held / not held / not evaluated counts, and the checks held in each dimension; the account facts, present and not present, are counted beside the assets) and saves the complete signed response to a JSON file named in the summary; `--out PATH` chooses the file. The dimensions print in a fixed order, the same for every wallet: the ten base dimensions (`stablecoins` through `names`, then `account`), then `solana`, `xrpl`, `bitcoin`, `tron` where present. The `account` dimension reads "present" rather than "held" (its rows are code states at the wallet address, not holdings): for example `account: 5 of 10 present: Contract code on Ethereum, Contract code on Base, ...`. Read the summary to answer the user, and verify each entry of `data.results` in the saved file on the raw `sig` path (for example `verify_trust_profile` from the `insumer-verify` package, or the raw-sig instructions in `insumer-jwks-verify`). The script never overwrites a file; if it cannot save one, it prints the complete response instead, so a paid call is never lost. A full profile is tens of thousands of characters, so ten printed in full are more than an agent can read at once; `--full` prints the complete response as well as saving it. Profiles cannot be fetched again, so keep the saved file rather than calling a second time.
 
 For per-wallet cross-chain coverage, put one JSON object per line in the `--wallets-file` (for example `{"wallet": "0x...", "solanaWallet": "..."}`), or call the API directly with curl.
 

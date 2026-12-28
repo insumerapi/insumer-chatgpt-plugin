@@ -1,5 +1,7 @@
 # Review form entries for version 0.2.7
 
+**0.2.9 (built 2026-12-28):** the API retired Scroll, so the counts in the listing description, README and skills read 36 chains (30 EVM) and 154 base trust checks across 26 chains. Changes four skills: `insumer-hosted-tools` 0.1.3, `insumer-attest` 0.3.5, `insumer-trust` 0.3.3 and `insumer-trust-batch` 0.4.5, whose script now counts account facts not present beside assets not held. Tools and every other entry carry over.
+
 **0.2.8 (built 2026-12-23):** the hosted server has an eleventh tool, `insumer_ask` (mcp-server-insumer 1.25.0). Changes one skill, `insumer-hosted-tools` 0.1.2, the tool sentence in the listing description, and the README.
 
 **0.2.7 (built 2026-12-09):** listing text only. The description now says every attestation and trust profile is signed twice (discount responses carry no post-quantum signature), and that each evaluated condition carries the chain point it is anchored to (a block, slot, ledger or checkpoint) rather than "the block it was read at", which only fits the EVM chains. Skills, hosted tools and every other entry carry over.

@@ -11,7 +11,7 @@ description: >
   transactions. Explains the shared daily allowance and when to switch to the
   REST skills with the user's own key.
 metadata:
-  version: "0.1.2"
+  version: "0.1.3"
   author: InsumerAPI
 ---
 
@@ -26,9 +26,9 @@ This plugin connects to InsumerAPI's hosted MCP server. The tools need no accoun
 | Tool | What it does | Spends the allowance? |
 | ---- | ------------ | --------------------- |
 | `insumer_jwks` | The public signing keys: an ECDSA P-256 key under its kids, then the ML-DSA-65 post-quantum key | No |
-| `insumer_attest` | Signed yes or no for 1 to 10 conditions on one wallet, across 37 chains | Yes |
+| `insumer_attest` | Signed yes or no for 1 to 10 conditions on one wallet, across 36 chains | Yes |
 | `insumer_compliance_templates` | Named EAS templates (Coinbase Verifications, Gitcoin Passport) usable as conditions | No |
-| `insumer_wallet_trust` | Signed trust profile for one EVM wallet: 155 base checks across 27 chains in ten dimensions, held or not held, no score | Yes |
+| `insumer_wallet_trust` | Signed trust profile for one EVM wallet: 154 base checks across 26 chains in ten dimensions, held or not held, no score | Yes |
 | `insumer_batch_wallet_trust` | Trust profiles for up to 10 wallets in one call | Yes, per wallet |
 | `insumer_list_merchants` | The public merchant directory | No |
 | `insumer_get_merchant` | One merchant's public profile: token tiers, NFT collections, discount mode | No |

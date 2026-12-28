@@ -1,10 +1,10 @@
 # Chain Coverage
 
-InsumerAPI evaluates wallet conditions on **37 chains** total: 31 EVM, plus Solana, XRPL, Bitcoin, Tron, Stellar, and Sui.
+InsumerAPI evaluates wallet conditions on **36 chains** total: 30 EVM, plus Solana, XRPL, Bitcoin, Tron, Stellar, and Sui.
 
-## EVM (31 chains)
+## EVM (30 chains)
 
-Pass `chainId` as the canonical numeric ID. Merkle storage proofs (`proof: "merkle"`) are available on **27 of 31 EVM chains**. The four without are ZKsync Era (324), Sei (1329), Viction (88) and XDC Network (50). No non-EVM chain has them.
+Pass `chainId` as the canonical numeric ID. Merkle storage proofs (`proof: "merkle"`) are available on **26 of 30 EVM chains**. The four without are ZKsync Era (324), Sei (1329), Viction (88) and XDC Network (50). No non-EVM chain has them.
 
 Full supported set, from the canonical `ChainId` enum in <https://insumermodel.com/openapi.yaml>:
 
@@ -20,7 +20,6 @@ Full supported set, from the canonical `ChainId` enum in <https://insumermodel.c
 | Sonic | 146 |
 | opBNB | 204 |
 | zkSync Era | 324 |
-| Scroll | 534352 |
 | World Chain | 480 |
 | Mantle | 5000 |
 | Linea | 59144 |
@@ -42,7 +41,7 @@ Full supported set, from the canonical `ChainId` enum in <https://insumermodel.c
 | Arc | 5042 |
 | Tempo | 4217 |
 
-Tempo (4217) has no native coin: `contractAddress: "native"` there returns 400, so name the token's contract address. Blast (81457) is retired: the network has shut down, and a request naming it returns 400.
+Tempo (4217) has no native coin: `contractAddress: "native"` there returns 400, so name the token's contract address. Two chains are retired, and a request naming either returns 400: Blast (81457), whose network has shut down, and Scroll (534352), which becomes a private network on January 6, 2027.
 
 For the always-current canonical list, check the `ChainId` schema in <https://insumermodel.com/openapi.yaml>.
 

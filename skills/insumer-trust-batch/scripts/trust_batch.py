@@ -53,18 +53,21 @@ OPTIONAL_DIMENSIONS = ("solana", "xrpl", "bitcoin", "tron")
 PRESENCE_DIMENSIONS = ("account",)
 
 
-def _held_line(summary: dict, dims: dict) -> str:
-    """Asset rows held, with the account dimension's facts counted beside them, never added.
+def _counts_line(summary: dict, dims: dict) -> str:
+    """Asset rows held and not held, with the account dimension's facts counted beside them, never added.
 
-    A profile without an account dimension keeps the plain count.
+    A profile without an account dimension keeps the plain counts.
     """
-    account = dims.get("account") if isinstance(dims.get("account"), dict) else None
-    present = account.get("passCount") if account else None
-    total_passed = summary.get("totalPassed")
-    ok = lambda v: isinstance(v, int) and not isinstance(v, bool)
-    if not ok(present) or not ok(total_passed) or total_passed < present:
-        return f"{_s(total_passed)} held"
-    return f"{total_passed - present} assets held, {present} account facts present"
+    account = dims.get("account") if isinstance(dims.get("account"), dict) else {}
+    present, absent = account.get("passCount"), account.get("failCount")
+    passed, failed = summary.get("totalPassed"), summary.get("totalFailed")
+    counts = (present, absent, passed, failed)
+    if any(not isinstance(n, int) or isinstance(n, bool) for n in counts) or passed < present or failed < absent:
+        return f"{_s(passed)} held, {_s(failed)} not held"
+    return (
+        f"{passed - present} assets held, {present} account facts present, "
+        f"{failed - absent} assets not held, {absent} account facts not present"
+    )
 
 
 def _ordered_dimensions(dims: dict) -> list:
@@ -130,8 +133,8 @@ def summarize(payload: dict, saved_to: str):
             out.append(f"{i}. {_s(trust.get('wallet'))} · {_s(trust.get('id'))} · check set "
                        f"{_s(trust.get('conditionSetVersion'))} · expires {_s(trust.get('expiresAt'))} · {signature}")
             dims = trust.get("dimensions") if isinstance(trust.get("dimensions"), dict) else {}
-            out.append(f"   {_s(s.get('totalChecks'))} checks: {_held_line(s, dims)}, "
-                       f"{_s(s.get('totalFailed'))} not held, {_s(s.get('totalNotEvaluated'))} not evaluated")
+            out.append(f"   {_s(s.get('totalChecks'))} checks: {_counts_line(s, dims)}, "
+                       f"{_s(s.get('totalNotEvaluated'))} not evaluated")
             for name in _ordered_dimensions(dims):
                 dim = dims[name]
                 if not isinstance(dim, dict):

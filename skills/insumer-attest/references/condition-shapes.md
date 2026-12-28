@@ -125,7 +125,7 @@ Check the code state of the wallet address itself at the anchored block: a plain
 
 | Field | Required | Notes |
 |---|---|---|
-| `chainId` | yes | Numeric EVM chain id (any of the 31 EVM chains). A non-EVM `chainId` (`"solana"`, `"xrpl"`, ...) is a `400` |
+| `chainId` | yes | Numeric EVM chain id (any of the 30 EVM chains). A non-EVM `chainId` (`"solana"`, `"xrpl"`, ...) is a `400` |
 | `expect` | yes | `"none"`: no code (a plain key account). `"eip7702"`: the EIP-7702 delegation designator (a key that has delegated execution to a contract). `"contract"`: any other code (a smart-contract wallet, a protocol, a token). The three states are exclusive on a chain |
 | `delegate` | optional | An EVM address, only with `expect: "eip7702"` (a `400` with any other `expect`). Met only when the designator points at this address. Echoed, lowercase, inside the signed `evaluatedCondition` |
 | `label` | recommended | |

@@ -2,29 +2,29 @@
 name: insumer-trust
 description: >
   InsumerAPI wallet trust profile: a curated multi-dimensional condition-based
-  access bundle for a single wallet. 155 base checks across 27 chains in 10
+  access bundle for a single wallet. 154 base checks across 26 chains in 10
   dimensions (stablecoins, governance, NFTs, staking, institutional
   stablecoins, tokenized treasuries, stablecoin deposits, wrapped bitcoin,
   names, account), plus optional Solana, XRPL, Bitcoin and Tron dimensions (up
-  to 176 checks across 29 chains in 14 dimensions). Use when the user wants an InsumerAPI
+  to 175 checks across 28 chains in 14 dimensions). Use when the user wants an InsumerAPI
   trust profile, a pre-built signed wallet snapshot rather than conditions
   specified one by one (for example an InsumerAPI pre-transaction trust check). The profile is signed once, as a whole. Carry it unchanged:
   never re-sign or wrap it.
 metadata:
-  version: "0.3.2"
+  version: "0.3.3"
   author: InsumerAPI
 ---
 
 # InsumerAPI Wallet Trust Profile
 
-A curated condition bundle for a single wallet. Same primitive as `insumer-attest` (read → evaluate → sign), but the conditions are pre-defined: 155 base checks across 27 chains in 10 dimensions, with optional cross-chain extensions. **Boolean, not balance, on every check.** Every row is a presence check.
+A curated condition bundle for a single wallet. Same primitive as `insumer-attest` (read → evaluate → sign), but the conditions are pre-defined: 154 base checks across 26 chains in 10 dimensions, with optional cross-chain extensions. **Boolean, not balance, on every check.** Every row is a presence check.
 
 Pick this skill when the developer wants a snapshot. Pick `insumer-attest` when they want to specify their own conditions.
 
 ## What you get
 
-- **155 base checks** across **27 chains** in **10 dimensions** (23 EVM chains plus the Solana, XRPL, Stellar and Sui rows inside the base dimensions):
-  - **Stablecoins** (52): USDC, USDT, OUSD, PYUSD, USDG, USD1, RLUSD, USDS, DAI and EURC across 23 EVM chains, including USDC on Arc and USDG on Robinhood Chain
+- **154 base checks** across **26 chains** in **10 dimensions** (22 EVM chains plus the Solana, XRPL, Stellar and Sui rows inside the base dimensions):
+  - **Stablecoins** (51): USDC, USDT, OUSD, PYUSD, USDG, USD1, RLUSD, USDS, DAI and EURC across 22 EVM chains, including USDC on Arc and USDG on Robinhood Chain
   - **Governance** (8): UNI, AAVE, ENS, LDO, SKY and COMP on Ethereum, ARB on Arbitrum, OP on Optimism
   - **NFTs** (3): BAYC, Pudgy Penguins, Wrapped CryptoPunks
   - **Staking** (5): stETH, rETH, cbETH, wstETH, weETH
@@ -40,10 +40,10 @@ Pick this skill when the developer wants a snapshot. Pick `insumer-attest` when 
   - **Bitcoin** (1): pass `bitcoinWallet` (native BTC)
   - **Tron** (3): pass `tronWallet` (USDT, USD1, WBTC)
   - **Stellar / Sui**: pass `stellarWallet` / `suiWallet`. These add no checks and no dimension; they let the Stellar and Sui rows inside the base dimensions be evaluated
-- Up to 176 total checks across 29 chains in 14 dimensions when all extensions are included
+- Up to 175 total checks across 28 chains in 14 dimensions when all extensions are included
 - Each check returns its own boolean; the response includes per-dimension and overall summaries
 - Dimension order is fixed: the base dimensions in the order above (`stablecoins`, `governance`, `nfts`, `staking`, `institutional_stablecoins`, `tokenized_treasuries`, `stablecoin_deposits`, `wrapped_bitcoin`, `names`, `account`), then whichever of `solana`, `xrpl`, `bitcoin`, `tron` were switched on, in that order
-- `conditionSetVersion` is a dated set id (currently `"2026-10-08"`), the same on every key version, signed with the profile. It names the check list that was run: log it, never reject on it
+- `conditionSetVersion` is a dated set id (currently `"2026-12-28"`), the same on every key version, signed with the profile. It names the check list that was run: log it, never reject on it
 - 3 credits standard, 6 credits with `proof: "merkle"`
 
 ## Architectural property to preserve
@@ -85,9 +85,9 @@ Response shape (abbreviated; the counts are from a real profile of this wallet, 
     "trust": {
       "id": "TRST-81224",
       "wallet": "0x1601843c5E9bC251A3272907010AFa41Fa18347E",
-      "conditionSetVersion": "2026-10-08",
+      "conditionSetVersion": "2026-12-28",
       "dimensions": {
-        "stablecoins":               { "checks": [...], "passCount": 6, "failCount": 46, "notEvaluatedCount": 0, "total": 52 },
+        "stablecoins":               { "checks": [...], "passCount": 6, "failCount": 45, "notEvaluatedCount": 0, "total": 51 },
         "governance":                { "checks": [...], "passCount": 0, "failCount": 8,  "notEvaluatedCount": 0, "total": 8 },
         "nfts":                      { "checks": [...], "passCount": 0, "failCount": 3,  "notEvaluatedCount": 0, "total": 3 },
         "staking":                   { "checks": [...], "passCount": 0, "failCount": 5,  "notEvaluatedCount": 0, "total": 5 },
@@ -98,9 +98,9 @@ Response shape (abbreviated; the counts are from a real profile of this wallet, 
         "names":                     { "checks": [...], "passCount": 0, "failCount": 2,  "notEvaluatedCount": 0, "total": 2 },
         "account":                   { "checks": [...], "passCount": 5, "failCount": 5,  "notEvaluatedCount": 0, "total": 10 }
       },
-      "summary": { "totalChecks": 155, "totalPassed": 16, "totalFailed": 132, "totalNotEvaluated": 7, "dimensionsWithActivity": 3, "dimensionsChecked": 10 },
-      "profiledAt": "2026-10-07T21:53:04.795Z",
-      "expiresAt": "2026-10-07T22:23:04.795Z"
+      "summary": { "totalChecks": 154, "totalPassed": 16, "totalFailed": 131, "totalNotEvaluated": 7, "dimensionsWithActivity": 3, "dimensionsChecked": 10 },
+      "profiledAt": "2026-12-28T18:38:06.795Z",
+      "expiresAt": "2026-12-28T19:08:06.795Z"
     },
     "sig": "...",
     "kid": "insumer-trust-v2",
@@ -117,8 +117,8 @@ Response shape (abbreviated; the counts are from a real profile of this wallet, 
 The first two `account` rows of that profile, as signed:
 
 ```json
-{"label":"Contract code on Ethereum","chainId":1,"met":true,"evaluatedCondition":{"type":"account_code","chainId":1,"expect":"contract","operator":"code_state"},"conditionHash":"0xfd7b6aa42eb012184fa54d9d5d99c6ab18481e0ce33ec0ec0e9d28d37b54ccbc","blockNumber":"0x18eea5a","blockTimestamp":"2026-10-07T21:52:59.000Z"}
-{"label":"EIP-7702 delegation on Ethereum","chainId":1,"met":false,"evaluatedCondition":{"type":"account_code","chainId":1,"expect":"eip7702","operator":"code_state"},"conditionHash":"0xdef6fadcef95f59f4621fa2bf788e6be0ffc0492dba22038999b8cd757adf18b","blockNumber":"0x18eea5a","blockTimestamp":"2026-10-07T21:52:59.000Z"}
+{"label":"Contract code on Ethereum","chainId":1,"met":true,"evaluatedCondition":{"type":"account_code","chainId":1,"expect":"contract","operator":"code_state"},"conditionHash":"0xfd7b6aa42eb012184fa54d9d5d99c6ab18481e0ce33ec0ec0e9d28d37b54ccbc","blockNumber":"0x197e0a0","blockTimestamp":"2026-12-28T18:37:59.000Z"}
+{"label":"EIP-7702 delegation on Ethereum","chainId":1,"met":false,"evaluatedCondition":{"type":"account_code","chainId":1,"expect":"eip7702","operator":"code_state"},"conditionHash":"0xdef6fadcef95f59f4621fa2bf788e6be0ffc0492dba22038999b8cd757adf18b","blockNumber":"0x197e0a0","blockTimestamp":"2026-12-28T18:37:59.000Z"}
 ```
 
 ### Example 2: With a Solana wallet

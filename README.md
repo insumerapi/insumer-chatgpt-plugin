@@ -2,7 +2,7 @@
 
 The InsumerAPI plugin for the ChatGPT and Codex plugin directory: eight skills plus a connection to the hosted InsumerAPI MCP server at `https://api.insumermodel.com/mcp`.
 
-InsumerAPI is condition-based access infrastructure for blockchain wallets. Send a wallet and conditions, get a signed boolean across 37 chains, never the balance. Wallet auth is how it works: read, evaluate, sign.
+InsumerAPI is condition-based access infrastructure for blockchain wallets. Send a wallet and conditions, get a signed boolean across 36 chains, never the balance. Wallet auth is how it works: read, evaluate, sign.
 
 ## Layout
 
